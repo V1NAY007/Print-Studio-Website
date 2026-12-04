@@ -1,5 +1,7 @@
 # Register Print Studio
 
+[Live demo](https://register-print-studio.onrender.com/)
+
 Register is a quote intake assistant for a fictional independent print shop. A customer can discuss a print job with Gemini, edit the resulting draft, and send it to staff. The studio confirms final pricing and delivery by email.
 
 ## What works
