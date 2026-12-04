@@ -41,6 +41,12 @@ document.querySelectorAll("[data-prompt]").forEach((button) => {
   });
 });
 
+chat.elements.message.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+  event.preventDefault();
+  if (!event.repeat) chat.requestSubmit();
+});
+
 chat.addEventListener("submit", async (event) => {
   event.preventDefault();
   const input = chat.elements.message;
