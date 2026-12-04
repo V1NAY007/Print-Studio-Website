@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex"><title>Staff inbox — Register Print Studio</title>
+  <link rel="stylesheet" href="/assets/styles.css"><script src="/assets/staff.js" defer></script>
+</head>
+<body>
+  <header class="site-head shell">
+    <a class="brand" href="/" aria-label="Register Print Studio home"><span class="mark" aria-hidden="true"></span><span>register<span class="brand-suffix">PRINT STUDIO</span></span></a>
+    <nav aria-label="Main"><a href="/">Customer page</a></nav>
+  </header>
+  <main id="main" class="shell staff">
+    <div class="eyebrow"><span class="ink-dot"></span> STUDIO OPERATIONS</div>
+    <h1>Quote inbox</h1>
+    <p>Review requests, check production flags, and track follow-up.</p>
+    <form id="login" class="panel login" hidden>
+      <h2>Staff sign-in</h2>
+      <label>Username<input name="username" autocomplete="username" maxlength="80" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+      <button class="button primary" type="submit">Sign in</button>
+    </form>
+    <p id="staff-status" class="form-status" role="status">Loading inbox…</p>
+    <section id="inbox" hidden aria-label="Quote requests">
+      <div class="inbox-toolbar"><div id="counts" class="stats"></div><button id="logout" class="button secondary" type="button">Sign out</button></div>
+      <div class="panel inbox-panel"><div class="table-bar"><h2>Requests</h2><label>Filter <select id="filter"><option value="">All requests</option><option value="new">New</option><option value="reviewing">Reviewing</option><option value="closed">Closed</option></select></label></div><div class="table-scroll">
+        <table><thead><tr><th scope="col">Request</th><th scope="col">Customer</th><th scope="col">Quantity</th><th scope="col">Needed by</th><th scope="col">Production flags</th><th scope="col">Status</th></tr></thead><tbody id="rows"></tbody></table>
+      </div></div>
+      <section class="panel activity"><h2>Recent activity</h2><ul id="events"></ul></section>
+    </section>
+    <dialog id="detail"><div class="dialog-head"><h2 id="detail-title">Print request</h2><form method="dialog"><button class="button secondary">Close</button></form></div><dl id="request-detail"></dl><form id="update-form"><label>Status<select name="status"><option value="new">New</option><option value="reviewing">Reviewing</option><option value="closed">Closed</option></select></label><button class="button primary" type="submit">Save status</button><p class="form-status" id="detail-status" role="status"></p></form></dialog>
+  </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="Get a print quote from Register Print Studio. Talk through your project and send a brief to the studio.">
+  <title>Register Print Studio — Get a quote</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head shell">
+    <a class="brand" href="/" aria-label="Register Print Studio home"><span class="mark" aria-hidden="true"></span><span>register<span class="brand-suffix">PRINT STUDIO</span></span></a>
+    <nav aria-label="Main"><a class="customer-nav" href="#quote">Get a quote</a><a class="staff-link" href="/staff">Staff inbox</a></nav>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="ink-dot"></span> THE PRINT COUNTER</div>
+        <h1 id="headline">Good things<br>come in <em>print.</em></h1>
+        <p>Flyers, posters, business cards and more. Tell us what you’re making and we’ll help you put together a print request.</p>
+        <a class="button primary" href="#quote">Start your quote</a>
+      </div>
+      <figure class="sample">
+        <img src="/assets/print-samples.jpg" alt="Blue and yellow print samples, folded lavender brochures, and business cards on a worktable" width="900" height="600" fetchpriority="high">
+        <figcaption><span>FROM THE PRINT TABLE</span><span>INK ON PAPER</span></figcaption>
+      </figure>
+    </section>
+    <section id="quote" class="quote" aria-labelledby="quote-title">
+      <div class="section-head"><h2 id="quote-title">Build your print request</h2><a href="#brief">Jump to your draft</a></div>
+      <div class="workbench">
+        <article class="conversation panel" aria-labelledby="chat-title">
+          <div class="panel-head"><div class="mini-mark" aria-hidden="true">r</div><div><h3 id="chat-title">Studio assistant</h3><p id="mode">{{ mode }}</p></div></div>
+          <div class="chat-body">
+            <div id="messages" class="messages" role="log" aria-label="Conversation" aria-live="polite"><div class="message assistant">Hi! What are you printing? Tell me what you need, roughly how many, and when you need it.</div></div>
+            <div class="prompts" aria-label="Example messages">
+              <button type="button" data-prompt="I need 200 flyers for a college fest.">200 flyers for an event</button>
+              <button type="button" data-prompt="What paper should I choose for business cards?">Paper for business cards</button>
+              <button type="button" data-prompt="How should I prepare my artwork?">Artwork requirements</button>
+            </div>
+            <form id="chat-form" class="composer">
+              <label class="sr" for="message">Your message</label><textarea rows="1" name="message" id="message" maxlength="1000" placeholder="Tell us about your print job…" required></textarea><button class="button primary" type="submit">Send</button>
+            </form>
+            <p class="fine">Keep contact details in the quote form.</p>
+          </div>
+        </article>
+        <aside class="draft panel" id="brief" aria-labelledby="draft-title">
+          <div class="panel-head draft-head"><div><h3 id="draft-title">Quote draft</h3><p>Review and edit before sending.</p></div><span id="draft-count" class="count">0 of 6 details</span></div>
+          <form id="quote-form">
+            <div class="draft-fields">
+              <label>Print product<select name="product" required><option value="">Choose a product</option><option>Flyers</option><option>Posters</option><option>Business cards</option><option>Brochures</option><option>Stickers</option><option>Other</option></select></label>
+              <label>Quantity<input name="quantity" type="number" min="1" max="1000000" placeholder="e.g. 200" required></label>
+              <label>Size<input name="size" maxlength="80" placeholder="e.g. A5"></label>
+              <label>Needed by<input name="due" type="date"></label>
+              <label>Print sides<select name="sides"><option value="">Choose sides</option><option>Single-sided</option><option>Double-sided</option></select></label>
+              <label>Artwork<select name="artwork"><option value="">Choose a status</option><option value="ready">Ready to print</option><option value="pending">Still in progress</option><option value="needed">Need design help</option></select></label>
+            </div>
+            <details id="contact" class="contact"><summary>Contact details and notes</summary>
+              <div class="contact-fields"><label>Your name<input name="name" maxlength="80" autocomplete="name" required></label><label>Email address<input name="email" type="email" maxlength="160" autocomplete="email" required></label><label class="wide">Anything else? <span class="optional">(optional)</span><textarea name="notes" maxlength="800" rows="2" placeholder="Paper, finish, or other details"></textarea></label></div>
+            </details>
+            <div class="draft-actions"><button class="button primary" type="submit">Send quote request</button><p id="quote-status" class="form-status" role="status">Staff will confirm pricing and delivery by email.</p></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="shell foot"><span>Register Print Studio</span><span>Custom print quotes</span></footer>
+</body>
+</html>
